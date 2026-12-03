@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P636MK7HX6.fr.cuveemasquee.app"],
+        "components": [{ "/": "/j/*", "comment": "Invitation à une dégustation" }]
+      }
+    ]
+  }
+}
