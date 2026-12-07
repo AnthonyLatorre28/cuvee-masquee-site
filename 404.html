@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--
       GitHub Pages sert cette page pour toute adresse inconnue, dont les liens d'invitation /j/CODE.
-      Quand l'app est installée sur Android, ces liens l'ouvrent directement (App Links, voir
-      /.well-known/assetlinks.json) : cette page ne s'affiche donc qu'aux invités sans l'app.
+      Quand l'app est installée, ces liens l'ouvrent directement (App Links Android, voir
+      /.well-known/assetlinks.json ; liens universels iOS, voir /.well-known/apple-app-site-association) :
+      cette page ne s'affiche donc qu'aux invités sans l'app.
     -->
     <title>Invitation · Cuvée Masquée</title>
     <meta name="robots" content="noindex" />
@@ -32,32 +33,25 @@
           <button class="bouton secondaire" id="copier" type="button">Copier le code</button>
         </div>
 
-        <div id="pour-android" class="cache">
+        <div id="pour-telephone" class="cache">
           <h2>Vous avez déjà l'app</h2>
           <a class="bouton" id="ouvrir" href="#">Ouvrir l'invitation dans l'app</a>
 
           <h2>Pas encore l'app ?</h2>
           <ol>
-            <li>
+            <li id="installer-iphone" class="cache"><a id="app-store" href="#">Téléchargez Cuvée Masquée sur l'App Store</a>.</li>
+            <li id="installer-android" class="cache">
               <a id="apk" href="#">Téléchargez l'app pour Android</a>, puis ouvrez le fichier pour l'installer. L'app est en test et pas encore sur
               Google Play : Android vous demande d'autoriser l'installation depuis votre navigateur, c'est normal.
             </li>
             <li>Ouvrez Cuvée Masquée et créez votre compte.</li>
-            <li>Rouvrez ce lien d'invitation, ou touchez <strong>Rejoindre avec un code</strong> et saisissez le code ci-dessus.</li>
+            <li>Rouvrez ce lien d'invitation, ou touchez <strong>Rejoindre une dégustation</strong> et saisissez le code ci-dessus.</li>
           </ol>
-        </div>
-
-        <div id="pour-iphone" class="cache encadre">
-          <p>
-            <strong>Cuvée Masquée n'est pas encore disponible sur iPhone.</strong> Elle arrive bientôt sur l'App Store. En attendant, l'hôte peut
-            vous faire participer avec un téléphone Android.
-          </p>
         </div>
 
         <div id="pour-ordinateur" class="cache encadre">
           <p>
-            <strong>Ouvrez ce lien sur votre téléphone Android</strong> pour installer l'app et rejoindre la soirée. La version iPhone arrive
-            bientôt.
+            <strong>Ouvrez ce lien sur votre téléphone</strong>, iPhone ou Android, pour installer l'app et rejoindre la soirée.
           </p>
         </div>
       </section>
@@ -99,14 +93,22 @@
         if (config.apkAndroid) {
           document.getElementById('apk').href = config.apkAndroid;
         }
+        if (config.appStore) {
+          document.getElementById('app-store').href = config.appStore;
+        }
 
         var agent = navigator.userAgent;
-        var bloc = /Android/i.test(agent)
-          ? 'pour-android'
+        var systeme = /Android/i.test(agent)
+          ? 'android'
           : /iPhone|iPad|iPod/i.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)
-            ? 'pour-iphone'
-            : 'pour-ordinateur';
-        document.getElementById(bloc).classList.remove('cache');
+            ? 'iphone'
+            : null;
+        if (systeme) {
+          document.getElementById('pour-telephone').classList.remove('cache');
+          document.getElementById('installer-' + systeme).classList.remove('cache');
+        } else {
+          document.getElementById('pour-ordinateur').classList.remove('cache');
+        }
 
         var bouton = document.getElementById('copier');
         bouton.addEventListener('click', function () {
