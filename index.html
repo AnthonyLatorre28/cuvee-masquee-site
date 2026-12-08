@@ -14,6 +14,7 @@
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/icone-180.png" />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/config.js"></script>
   </head>
   <body>
     <main>
@@ -36,11 +37,15 @@
 
       <div class="encadre">
         <p>
-          <strong>Cuvée Masquée est disponible sur iPhone</strong>, sur
-          <a href="https://apps.apple.com/fr/app/cuvee-masquee/id6842494563">l'App Store</a>. Sur Android, elle est encore en test entre proches
-          et arrivera bientôt sur Google Play. Vous avez reçu une invitation ? Ouvrez le lien reçu : il vous guide pour installer l'app et
-          rejoindre la soirée.
+          <strong>Sur iPhone</strong> : téléchargez Cuvée Masquée sur
+          <a id="app-store" href="https://apps.apple.com/fr/app/cuvee-masquee/id6842494563">l'App Store</a>.
         </p>
+        <p>
+          <strong>Sur Android</strong> : l'app est en test et pas encore sur Google Play.
+          <a id="apk" href="#">Téléchargez-la ici<span id="version-apk"></span></a>, puis ouvrez le fichier pour l'installer : Android vous demande
+          d'autoriser l'installation depuis votre navigateur, c'est normal.
+        </p>
+        <p>Vous avez reçu une invitation ? Ouvrez le lien reçu : il vous guide pour installer l'app et rejoindre la soirée.</p>
       </div>
 
       <h2 id="contact">Contact et assistance</h2>
@@ -66,5 +71,20 @@
       </nav>
       <p>Réservé aux personnes majeures. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
     </footer>
+
+    <script>
+      (function () {
+        var config = window.CUVEE || {};
+        if (config.appStore) {
+          document.getElementById('app-store').href = config.appStore;
+        }
+        if (config.apkAndroid) {
+          document.getElementById('apk').href = config.apkAndroid;
+        }
+        if (config.version) {
+          document.getElementById('version-apk').textContent = ' (version ' + config.version + ')';
+        }
+      })();
+    </script>
   </body>
 </html>

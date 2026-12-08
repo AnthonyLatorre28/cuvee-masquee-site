@@ -162,6 +162,10 @@ ol {
   margin: 16px 0;
 }
 
+.encadre > :last-child {
+  margin-bottom: 0;
+}
+
 .bouton {
   display: block;
   width: 100%;
